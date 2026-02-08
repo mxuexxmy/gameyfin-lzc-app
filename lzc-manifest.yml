@@ -1,0 +1,27 @@
+lzc-sdk-version: "0.1"
+name: Gameyfin
+package: xyz.mxue.app.gameyfin
+version: 0.0.1
+description: 管理你的电子游戏
+homepage: https://github.com/gameyfin/gameyfin
+author: gameyfin
+application:
+  subdomain: gameyfin
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://gameyfin.xyz.mxue.app.gameyfin.lzcapp:8080/
+services:
+  gameyfin:
+    image: registry.lazycat.cloud/mxuexxmy/gameyfin/gameyfin:ac28ea01bbdedb81
+    environment:
+      - APP_KEY=Q08Kl8M435A/Ixsu4BDQ0WsI8IiigkJa8MCx542xzo0=
+    user: root
+    binds:
+      - /lzcapp/var/db:/opt/gameyfin/db
+      - /lzcapp/var/data:/opt/gameyfin/data
+      - /lzcapp/var/logs:/opt/gameyfin/logs
+      - /lzcapp/var/game:/game

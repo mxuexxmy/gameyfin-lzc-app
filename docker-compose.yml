@@ -1,0 +1,13 @@
+services:
+  gameyfin:
+    image: ghcr.io/gameyfin/gameyfin:2
+    container_name: gameyfin
+    environment:
+      APP_KEY: Q08Kl8M435A/Ixsu4BDQ0WsI8IiigkJa8MCx542xzo0=
+    volumes:
+      - "./db:/opt/gameyfin/db"
+      - "./data:/opt/gameyfin/data"
+      - "./logs:/opt/gameyfin/logs"
+      - "./game:/game"
+    ports:
+      - "8080:8080"
